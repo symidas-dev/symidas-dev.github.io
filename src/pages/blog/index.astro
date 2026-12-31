@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
+import ErasmusHero from "../../components/ErasmusHero.astro";
 import Footer from "../../components/Footer.astro";
 import { SITE } from "../../consts";
 
@@ -12,7 +13,9 @@ const posts = (await getCollection("blog")).sort(
 
 <Layout title={`Blog | ${SITE.TITLE}`} description={SITE.DESCRIPTION} theme="blog">
   <Header />
-  <main class="flex-grow py-16 px-4 max-w-4xl mx-auto w-full">
+  <main class="flex-grow py-12 px-4 max-w-5xl mx-auto w-full">
+    <ErasmusHero />
+
     <h1
       data-i18n="blog.title"
       class="text-4xl font-silkscreen mb-12 text-center decoration-wavy decoration-retro-blue underline underline-offset-8"
