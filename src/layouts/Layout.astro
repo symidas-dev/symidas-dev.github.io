@@ -1,0 +1,74 @@
+---
+import { SITE } from "../consts";
+import { translations } from "../i18n/translations";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  theme?: "default" | "blog";
+}
+
+const {
+  title = SITE.TITLE,
+  description = SITE.DESCRIPTION,
+  theme = "default",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <script is:inline>
+      // Verify theme preference on load prevents flash
+      if (
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </head>
+  <body
+    class={`min-h-screen flex flex-col overflow-x-hidden ${theme === "blog" ? "blog-theme" : ""}`}
+  >
+    <slot />
+    <script is:inline define:vars={{ translations }}>
+      function applyLang(lang) {
+        const dict = translations[lang] || translations.en;
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (key && dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+        const btn = document.getElementById("lang-toggle");
+        if (btn) {
+          btn.textContent = lang === "en" ? "ES" : "EN";
+        }
+      }
+
+      const stored = localStorage.getItem("lang");
+      const initialLang =
+        stored === "en" || stored === "es" ? stored : "en";
+
+      applyLang(initialLang);
+
+      document.getElementById("lang-toggle")?.addEventListener("click", () => {
+        const next = document.documentElement.lang === "en" ? "es" : "en";
+        localStorage.setItem("lang", next);
+        applyLang(next);
+      });
+    </script>
+  </body>
+</html>

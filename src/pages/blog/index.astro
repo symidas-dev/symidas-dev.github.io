@@ -1,0 +1,90 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { SITE } from "../../consts";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Layout title={`Blog | ${SITE.TITLE}`} description={SITE.DESCRIPTION} theme="blog">
+  <Header />
+  <main class="flex-grow py-16 px-4 max-w-4xl mx-auto w-full">
+    <h1
+      data-i18n="blog.title"
+      class="text-4xl font-silkscreen mb-12 text-center decoration-wavy decoration-retro-blue underline underline-offset-8"
+    >
+      Blog
+    </h1>
+
+    <div class="glass-window overflow-hidden">
+      <div
+        class="flex items-center justify-between px-4 py-2 border-b border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+        </div>
+        <span class="font-vt323 text-base text-[var(--color-hypr-text)] opacity-80">
+          blog/
+        </span>
+        <span class="w-8"></span>
+      </div>
+
+      <div class="p-6 space-y-6">
+        {
+          posts.map((post) => (
+            <a
+              href={`/blog/${post.id}`}
+              class="block rounded-xl border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] overflow-hidden hover:border-[var(--color-hypr-neon-pink)] transition-all duration-300 group"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-3">
+                {post.data.cover && (
+                  <img
+                    src={post.data.cover}
+                    alt={post.data.title}
+                    class="w-full h-48 md:h-full object-cover"
+                    loading="lazy"
+                  />
+                )}
+                <div class="p-6 md:col-span-2 flex flex-col justify-between gap-3">
+                  <div class="space-y-2">
+                    <span class="font-vt323 text-base text-[var(--color-hypr-neon-green)]">
+                      {post.data.date.toISOString().slice(0, 10)}
+                    </span>
+                    <h2 class="font-silkscreen text-2xl text-[var(--color-hypr-neon-blue)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors">
+                      {post.data.title}
+                    </h2>
+                    <p class="font-space-mono text-sm text-[var(--color-hypr-text)] leading-relaxed">
+                      {post.data.description}
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-hypr-border)]">
+                    <div class="flex flex-wrap gap-2">
+                      {post.data.tags.map((tag) => (
+                        <span class="font-vt323 text-base px-2 py-0.5 rounded border border-[var(--color-hypr-border)] text-[var(--color-hypr-neon-pink)]">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span
+                      data-i18n="blog.read_more"
+                      class="font-vt323 text-lg text-[var(--color-hypr-text)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors"
+                    >
+                      Read post →
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

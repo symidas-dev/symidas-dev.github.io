@@ -1,0 +1,156 @@
+---
+interface Photo {
+  src: string;
+  caption: string;
+}
+
+interface Props {
+  photos: Photo[];
+  title?: string;
+}
+
+const { photos, title = "2026 IN FRAMES" } = Astro.props;
+
+const layoutClasses = [
+  "md:col-span-5 md:-rotate-6 md:translate-y-2 md:z-10",
+  "md:col-span-5 md:rotate-3 md:-ml-6 md:translate-y-6 md:z-20",
+  "md:col-span-2 md:-rotate-3 md:-ml-4 md:translate-y-12 md:z-10",
+  "md:col-span-7 md:rotate-2 md:-mt-6 md:z-30",
+  "md:col-span-5 md:-rotate-4 md:-ml-8 md:mt-2 md:z-20",
+  "md:col-span-6 md:rotate-3 md:-mt-8 md:ml-4 md:z-20",
+];
+---
+
+<div class="my-10 relative">
+  <!-- Cream Calendar Paper Sheet -->
+  <div
+    class="relative mx-auto max-w-3xl rounded-sm border border-[#d8cbb8] dark:border-[#46382c] bg-[#f6f1e7] dark:bg-[#261f19] p-6 sm:p-10 shadow-2xl overflow-visible"
+  >
+    <!-- Faint Calendar Grid Overlay -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-20 dark:opacity-10"
+      style="background-image: linear-gradient(to right, #8c7662 1px, transparent 1px), linear-gradient(to bottom, #8c7662 1px, transparent 1px); background-size: 96px 96px;"
+    >
+    </div>
+
+    <!-- Subtle Calendar Day Numbers -->
+    <span class="pointer-events-none absolute top-24 left-8 font-space-mono text-xs text-[#8c7662]/50 select-none">06</span>
+    <span class="pointer-events-none absolute top-1/2 left-6 font-space-mono text-xs text-[#8c7662]/50 select-none">13</span>
+    <span class="pointer-events-none absolute top-1/2 right-8 font-space-mono text-xs text-[#8c7662]/50 select-none">20</span>
+    <span class="pointer-events-none absolute bottom-16 left-1/3 font-space-mono text-xs text-[#8c7662]/50 select-none">22</span>
+    <span class="pointer-events-none absolute bottom-10 right-12 font-space-mono text-xs text-[#a85d3b]/80 border border-[#a85d3b]/70 rounded-full px-2 py-0.5 select-none">31</span>
+
+    <!-- Top Binder Clip -->
+    <div class="relative -mt-12 mb-4 flex flex-col items-center z-30">
+      <div class="w-8 h-5 border-2 border-[#4a4a4a] rounded-t-full -mb-1"></div>
+      <div class="w-12 h-5 bg-[#222] rounded-sm shadow-md"></div>
+    </div>
+
+    <!-- Ripped Paper Title Strip -->
+    <div class="relative mx-auto w-fit -rotate-1 bg-[#fdfbf7] dark:bg-[#332a22] px-8 py-2 shadow-md border-x-2 border-dashed border-[#d8cbb8] dark:border-[#4d3e31] mb-8 z-20">
+      <span class="font-silkscreen text-lg sm:text-xl tracking-widest text-[#3b2b20] dark:text-[#ede3d5]">
+        {title}
+      </span>
+    </div>
+
+    <!-- Vintage Orange Ticket Stub -->
+    <div
+      class="hidden sm:flex items-center gap-2 absolute top-16 right-6 rotate-6 bg-[#e07a47] text-[#2b180e] px-4 py-1.5 rounded-sm shadow-md border-x-4 border-dotted border-[#f6f1e7] font-vt323 text-lg tracking-wider z-30 select-none"
+    >
+      <span>★ GOOD TIMES · 2026 ★</span>
+    </div>
+
+    <!-- Handwritten Note -->
+    <div
+      class="hidden sm:block absolute top-1/3 left-4 -rotate-12 font-hand text-2xl font-bold text-[#b84a39] dark:text-[#e07a5f] z-30 select-none pointer-events-none"
+    >
+      enjoy every moment.
+    </div>
+
+    <!-- Overlapping Polaroid Collage -->
+    <div class="relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-2 items-center pt-2 pb-6">
+      {
+        photos.map((photo, idx) => {
+          const layout = layoutClasses[idx % layoutClasses.length];
+          const isHero = idx === 3;
+          return (
+            <figure
+              data-scrapbook-photo
+              data-src={photo.src}
+              data-caption={photo.caption}
+              class={`relative group cursor-pointer bg-[#fdfbf7] dark:bg-[#2f261e] p-2.5 pb-7 rounded-[2px] shadow-[0_8px_20px_rgba(30,20,10,0.22)] border border-[#e6dccf] dark:border-[#46382c] transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-40 ${layout}`}
+            >
+              {/* Red pushpin on alternating cards */}
+              {idx % 3 === 0 && (
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#c93b2b] shadow-md border border-[#8f2317] z-10" />
+              )}
+              {/* Washi tape on other cards */}
+              {idx % 3 === 1 && (
+                <span class="absolute -top-2.5 right-4 w-10 h-4 bg-[#d4b483]/70 -rotate-12 z-10" />
+              )}
+
+              <img
+                src={photo.src}
+                alt={photo.caption}
+                class={`w-full object-cover rounded-[1px] ${isHero ? "h-64 md:h-72" : "h-48 md:h-44"}`}
+                loading="lazy"
+              />
+              <figcaption
+                class={`pt-2 text-center font-hand ${isHero ? "text-xl" : "text-base"} text-[#4a3728] dark:text-[#dfd3c3] leading-tight`}
+              >
+                {photo.caption}
+              </figcaption>
+            </figure>
+          );
+        })
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Lightbox -->
+<div
+  id="scrapbook-lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 cursor-pointer"
+>
+  <div class="relative max-w-3xl w-full bg-[#fdfbf7] dark:bg-[#2f261e] p-4 pb-8 rounded-sm shadow-2xl">
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="w-full max-h-[75vh] object-contain"
+    />
+    <p
+      id="lightbox-caption"
+      class="pt-3 text-center font-hand text-2xl text-[#4a3728] dark:text-[#dfd3c3]"
+    ></p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const lightbox = document.getElementById("scrapbook-lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCaption = document.getElementById("lightbox-caption");
+    if (!lightbox || !lbImg || !lbCaption) return;
+
+    document.querySelectorAll("[data-scrapbook-photo]").forEach((card) => {
+      card.addEventListener("click", () => {
+        lbImg.setAttribute("src", card.getAttribute("data-src") || "");
+        lbCaption.textContent = card.getAttribute("data-caption") || "";
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+    }
+
+    lightbox.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  })();
+</script>

@@ -1,0 +1,86 @@
+---
+import { SOCIALS } from "../consts";
+---
+
+<section id="about" class="py-20 px-4 max-w-4xl mx-auto">
+  <h2
+    data-i18n="about.title"
+    class="text-4xl font-silkscreen mb-12 text-center decoration-wavy decoration-retro-blue underline underline-offset-8"
+  >
+    About me
+  </h2>
+
+  <div class="glass-window overflow-hidden">
+    <div
+      class="flex items-center justify-between px-4 py-2 border-b border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+    >
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+      </div>
+      <span class="font-vt323 text-base text-[var(--color-hypr-text)] opacity-80">
+        about.txt
+      </span>
+      <span class="w-8"></span>
+    </div>
+
+    <div
+      class="p-8 font-space-mono text-[var(--color-hypr-text)] text-lg leading-relaxed space-y-6"
+    >
+      <div
+        class="flex flex-wrap gap-3 pb-4 border-b border-[var(--color-hypr-border)] font-vt323 text-lg"
+      >
+        <span
+          class="px-3 py-0.5 rounded-md border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+        >
+          <span
+            data-i18n="status.label"
+            class="text-[var(--color-hypr-neon-green)]">Status:</span
+          >{" "}
+          <span data-i18n="status.value">Open to opportunities</span>
+        </span>
+        <span
+          class="px-3 py-0.5 rounded-md border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+        >
+          <span
+            data-i18n="status.location_label"
+            class="text-[var(--color-hypr-neon-blue)]">Location:</span
+          >{" "}
+          <span data-i18n="status.location_value">Spain</span>
+        </span>
+        <span
+          class="px-3 py-0.5 rounded-md border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+        >
+          <span
+            data-i18n="status.currently_label"
+            class="text-[var(--color-hypr-neon-pink)]">Currently:</span
+          >{" "}
+          <span data-i18n="status.currently_value">Studying &amp; learning ☕</span>
+        </span>
+      </div>
+
+      <p data-i18n="about.p1">
+        Behind the handle Midas is Javier. I'm a Software Engineering student at UNEATLANTICO, building my foundations in software development and always eager to learn.
+      </p>
+      <p data-i18n="about.p2">
+        I'm not satisfied with just knowing something works; I like to understand why and how it's built. I'm starting my professional path with a clean slate, curiosity, and a strong drive to grow.
+      </p>
+      <p>
+        <span data-i18n="about.p3_prefix">You can explore my code on</span>{" "}
+        <a
+          href={SOCIALS.GITHUB}
+          target="_blank"
+          class="text-[var(--color-hypr-neon-pink)] hover:underline decoration-wavy underline-offset-4"
+          >GitHub</a
+        >{" "}
+        <span data-i18n="about.p3_mid">or reach out directly at</span>{" "}
+        <a
+          href={`mailto:${SOCIALS.EMAIL}`}
+          class="text-[var(--color-hypr-neon-green)] hover:underline decoration-wavy underline-offset-4 font-bold"
+          >{SOCIALS.EMAIL}</a
+        >.
+      </p>
+    </div>
+  </div>
+</section>

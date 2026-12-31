@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PhotoStack from "../../components/PhotoStack.astro";
+import { SITE } from "../../consts";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} | ${SITE.TITLE}`} description={post.data.description} theme="blog">
+  <Header />
+  <main class="flex-grow py-16 px-4 max-w-4xl mx-auto w-full">
+    <div class="mb-6">
+      <a
+        href="/blog"
+        data-i18n="blog.back"
+        class="font-vt323 text-xl text-[var(--color-hypr-neon-blue)] hover:text-[var(--color-hypr-neon-pink)] transition-colors"
+      >
+        ← Back to blog
+      </a>
+    </div>
+
+    <article class="glass-window overflow-hidden">
+      <div
+        class="flex items-center justify-between px-4 py-2 border-b border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+      >
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+        </div>
+        <span class="font-vt323 text-base text-[var(--color-hypr-text)] opacity-80">
+          {post.id}.md
+        </span>
+        <span class="w-8"></span>
+      </div>
+
+      <div class="p-6 md:p-8 space-y-6">
+        <header class="space-y-3 pb-4 border-b border-[var(--color-hypr-border)]">
+          <span class="font-vt323 text-lg text-[var(--color-hypr-neon-green)]">
+            {post.data.date.toISOString().slice(0, 10)}
+          </span>
+          <h1 class="font-silkscreen text-3xl md:text-4xl text-[var(--color-hypr-neon-pink)]">
+            {post.data.title}
+          </h1>
+          <p class="font-space-mono text-base text-[var(--color-hypr-text)] opacity-90">
+            {post.data.description}
+          </p>
+        </header>
+
+        <div class="font-space-mono text-[var(--color-hypr-text)] leading-relaxed space-y-4">
+          <Content />
+        </div>
+
+        {
+          post.data.photos && post.data.photos.length > 0 && (
+            <PhotoStack
+              photos={post.data.photos}
+              title={post.data.title.toUpperCase()}
+            />
+          )
+        }
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>

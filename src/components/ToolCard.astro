@@ -1,0 +1,50 @@
+---
+interface Props {
+  name: string;
+  iconPath: string;
+  color: string;
+}
+
+const { name, iconPath, color } = Astro.props;
+const iconUrl = iconPath.startsWith("http")
+  ? iconPath
+  : `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${iconPath}`;
+const fallbackLetter = name.slice(0, 2).toUpperCase();
+---
+
+<div
+  class="group relative flex flex-col items-center justify-center p-5 rounded-xl border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--hover-color)]"
+  style={`--hover-color: #${color}`}
+>
+  {/* Hover Glow Effect */}
+  <div
+    class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 bg-[var(--hover-color)] blur-md pointer-events-none"
+  >
+  </div>
+
+  {/* Icon */}
+  <div
+    class="relative z-10 w-12 h-12 mb-3 flex items-center justify-center drop-shadow-md group-hover:drop-shadow-[0_0_8px_var(--hover-color)] transition-all duration-300"
+  >
+    <img
+      src={iconUrl}
+      alt={name}
+      class="w-full h-full object-contain"
+      loading="lazy"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    />
+    <span
+      style={`display:none; color:#${color}; border-color:#${color};`}
+      class="w-10 h-10 rounded-lg border font-silkscreen text-sm items-center justify-center"
+    >
+      {fallbackLetter}
+    </span>
+  </div>
+
+  {/* Name */}
+  <span
+    class="relative z-10 font-vt323 text-xl text-[var(--color-hypr-text)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors"
+  >
+    {name}
+  </span>
+</div>

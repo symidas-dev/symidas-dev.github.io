@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap');
+@import "tailwindcss";
+
+/* Define Base Variables (Light Mode - Catppuccin Latte) */
+:root {
+  --color-hypr-bg: #eff1f5;
+  --color-hypr-glass: rgba(239, 241, 245, 0.7);
+  --color-hypr-border: rgba(0, 0, 0, 0.1);
+  --color-hypr-text: #4c4f69;
+  --color-hypr-neon-pink: #ea76cb;
+  --color-hypr-neon-blue: #1e66f5;
+  --color-hypr-neon-green: #40a02b;
+
+  --shadow-neon-pink: 0 0 10px rgba(234, 118, 203, 0.4);
+  --shadow-neon-blue: 0 0 10px rgba(30, 102, 245, 0.4);
+  
+  --bg-pattern-color: rgba(0, 0, 0, 0.05); /* Darker grid for light mode */
+}
+
+/* Override for Dark Mode (Catppuccin Mocha) */
+:root.dark {
+  --color-hypr-bg: #1e1e2e;
+  --color-hypr-glass: rgba(30, 30, 46, 0.7);
+  --color-hypr-border: rgba(255, 255, 255, 0.1);
+  --color-hypr-text: #cdd6f4;
+  --color-hypr-neon-pink: #f5c2e7;
+  --color-hypr-neon-blue: #89b4fa;
+  --color-hypr-neon-green: #a6e3a1;
+
+  --shadow-neon-pink: 0 0 10px rgba(245, 194, 231, 0.5);
+  --shadow-neon-blue: 0 0 10px rgba(137, 180, 250, 0.5);
+
+  --bg-pattern-color: rgba(255, 255, 255, 0.03); /* Lighter grid for dark mode */
+}
+
+/* Earthy / Nature Theme for Blog */
+body.blog-theme {
+  --color-hypr-bg: #f4ede2;
+  --color-hypr-glass: rgba(248, 242, 232, 0.85);
+  --color-hypr-border: rgba(110, 82, 56, 0.25);
+  --color-hypr-text: #3b2b20;
+  --color-hypr-neon-pink: #a85d3b;
+  --color-hypr-neon-blue: #4f6d4a;
+  --color-hypr-neon-green: #b5833e;
+  --shadow-neon-pink: 0 0 12px rgba(168, 93, 59, 0.28);
+  --shadow-neon-blue: 0 0 12px rgba(79, 109, 74, 0.28);
+  --bg-pattern-color: rgba(110, 82, 56, 0.08);
+  background-image: radial-gradient(var(--bg-pattern-color) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+:root.dark body.blog-theme {
+  --color-hypr-bg: #1f1914;
+  --color-hypr-glass: rgba(38, 30, 24, 0.84);
+  --color-hypr-border: rgba(214, 184, 148, 0.2);
+  --color-hypr-text: #ede3d5;
+  --color-hypr-neon-pink: #d68060;
+  --color-hypr-neon-blue: #8fb386;
+  --color-hypr-neon-green: #d49a6a;
+  --shadow-neon-pink: 0 0 12px rgba(214, 128, 96, 0.35);
+  --shadow-neon-blue: 0 0 12px rgba(143, 179, 134, 0.35);
+  --bg-pattern-color: rgba(214, 184, 148, 0.08);
+}
+
+@theme {
+  --font-silkscreen: 'Silkscreen', cursive;
+  --font-space-mono: 'Space Mono', monospace;
+  --font-vt323: 'VT323', monospace;
+  --font-hand: 'Caveat', cursive;
+}
+
+/* Force dark mode class strategy */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer utilities {
+  .glass-window {
+    @apply bg-[var(--color-hypr-glass)] backdrop-blur-md border border-[var(--color-hypr-border)] shadow-lg rounded-xl transition-all duration-300;
+  }
+  
+  .glass-window:hover {
+    @apply border-[var(--color-hypr-neon-blue)] shadow-[var(--shadow-neon-blue)] -translate-y-1;
+  }
+}
+
+body {
+  font-family: var(--font-space-mono);
+  background-color: var(--color-hypr-bg);
+  background-image: 
+    linear-gradient(var(--bg-pattern-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-pattern-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: var(--color-hypr-text);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.hover\:animate-wave:hover {
+  animation: wave 2s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-hypr-border);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-hypr-neon-pink);
+}
+
+/* Firefox support */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hypr-border) transparent;
+  }
+}

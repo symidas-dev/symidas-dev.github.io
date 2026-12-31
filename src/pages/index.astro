@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Languages from "../components/Languages.astro";
+import BlogPreview from "../components/BlogPreview.astro";
+import Tools from "../components/Tools.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../consts";
+---
+
+<Layout title={SITE.TITLE} description={SITE.DESCRIPTION}>
+  <Header />
+  <main class="flex-grow">
+    <Hero />
+    <About />
+    <Languages />
+    <BlogPreview />
+    <Tools />
+  </main>
+  <Footer />
+</Layout>

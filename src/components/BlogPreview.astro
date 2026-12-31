@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<section id="blog" class="py-12 px-4 max-w-4xl mx-auto">
+  <h2
+    data-i18n="blog.title"
+    class="text-4xl font-silkscreen mb-12 text-center decoration-wavy decoration-retro-blue underline underline-offset-8"
+  >
+    Blog
+  </h2>
+
+  <div class="glass-window overflow-hidden">
+    <div
+      class="flex items-center justify-between px-4 py-2 border-b border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+    >
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+      </div>
+      <span class="font-vt323 text-base text-[var(--color-hypr-text)] opacity-80">
+        journal.md
+      </span>
+      <span class="w-8"></span>
+    </div>
+
+    <div class="p-6 space-y-4">
+      {
+        posts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-xl border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] hover:border-[var(--color-hypr-neon-pink)] transition-colors group"
+          >
+            <div class="space-y-1">
+              <span class="font-vt323 text-base text-[var(--color-hypr-neon-green)]">
+                {post.data.date.toISOString().slice(0, 10)}
+              </span>
+              <h3 class="font-silkscreen text-xl text-[var(--color-hypr-neon-blue)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors">
+                {post.data.title}
+              </h3>
+              <p class="font-space-mono text-sm text-[var(--color-hypr-text)]">
+                {post.data.description}
+              </p>
+            </div>
+            <span
+              data-i18n="blog.read_more"
+              class="font-vt323 text-lg text-[var(--color-hypr-text)] group-hover:text-[var(--color-hypr-neon-pink)] shrink-0"
+            >
+              Read post →
+            </span>
+          </a>
+        ))
+      }
+
+      <div class="pt-2 text-right">
+        <a
+          href="/blog"
+          data-i18n="blog.view_all"
+          class="font-vt323 text-xl text-[var(--color-hypr-neon-blue)] hover:text-[var(--color-hypr-neon-pink)] hover:underline decoration-wavy underline-offset-4 transition-colors"
+        >
+          View all posts →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

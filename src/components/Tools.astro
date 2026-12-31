@@ -1,0 +1,59 @@
+---
+import ToolCard from "./ToolCard.astro";
+
+const TOOLS = [
+  { name: "C", iconPath: "c/c-original.svg", color: "A8B9CC" },
+  { name: "Java", iconPath: "java/java-original.svg", color: "f89820" },
+  { name: "Spring", iconPath: "spring/spring-original.svg", color: "6DB33F" },
+  { name: "Thymeleaf", iconPath: "https://cdn.simpleicons.org/thymeleaf/005F0F", color: "005F0F" },
+  { name: "Python", iconPath: "python/python-original.svg", color: "3776AB" },
+  { name: "TypeScript", iconPath: "typescript/typescript-original.svg", color: "3178C6" },
+  { name: "HTML5", iconPath: "html5/html5-original.svg", color: "e34f26" },
+  { name: "CSS3", iconPath: "css3/css3-original.svg", color: "264de4" },
+  { name: "React", iconPath: "react/react-original.svg", color: "61DAFB" },
+  { name: "Astro", iconPath: "astro/astro-original.svg", color: "BC52EE" },
+  { name: "Tailwind", iconPath: "tailwindcss/tailwindcss-original.svg", color: "06B6D4" },
+  { name: "PostgreSQL", iconPath: "postgresql/postgresql-original.svg", color: "4169E1" },
+  { name: "Git", iconPath: "git/git-original.svg", color: "F05032" },
+  { name: "Linux", iconPath: "linux/linux-original.svg", color: "FCC624" },
+  { name: "NixOS", iconPath: "nixos/nixos-original.svg", color: "5277C3" },
+  { name: "Figma", iconPath: "figma/figma-original.svg", color: "F24E1E" },
+];
+---
+
+<section id="tools" class="py-12 max-w-5xl mx-auto px-4">
+  <h2
+    data-i18n="tools.title"
+    class="text-4xl font-silkscreen mb-12 text-center decoration-wavy decoration-retro-blue underline underline-offset-8"
+  >
+    Tech Stack
+  </h2>
+
+  <div class="glass-window overflow-hidden">
+    <div
+      class="flex items-center justify-between px-4 py-2 border-b border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+    >
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+      </div>
+      <span class="font-vt323 text-base text-[var(--color-hypr-text)] opacity-80">
+        stack.sh
+      </span>
+      <span class="w-8"></span>
+    </div>
+
+    <div class="p-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      {
+        TOOLS.map((tool) => (
+          <ToolCard
+            name={tool.name}
+            iconPath={tool.iconPath}
+            color={tool.color}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
