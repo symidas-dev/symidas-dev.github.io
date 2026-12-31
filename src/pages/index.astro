@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ErasmusHero from "../components/ErasmusHero.astro";
 import DeskSidebar from "../components/DeskSidebar.astro";
 import About from "../components/About.astro";
 import Languages from "../components/Languages.astro";
@@ -11,51 +12,12 @@ import { SITE } from "../consts";
 
 <Layout title={SITE.TITLE} description={SITE.DESCRIPTION}>
   <div class="max-w-6xl mx-auto w-full px-4 py-8 flex-grow">
+    <ErasmusHero />
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <DeskSidebar />
 
       <main class="lg:col-span-8 space-y-8">
-        <!-- Welcome Desk Window -->
-        <section id="welcome" class="glass-window overflow-hidden">
-          <div
-            class="flex items-center justify-between px-4 py-2 border-b-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)]"
-          >
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#c86d51]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#b5833e]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#5a7d5c]"></span>
-            </div>
-            <span class="font-vt323 text-base opacity-80">welcome.txt</span>
-            <span class="w-8"></span>
-          </div>
-
-          <div class="p-6 md:p-8 space-y-5">
-            <p class="font-hand text-2xl md:text-3xl text-[var(--color-hypr-neon-blue)] -rotate-1">
-              welcome to my digital desk ✦
-            </p>
-            <h1 class="font-silkscreen text-3xl md:text-5xl leading-tight text-[var(--color-hypr-text)]">
-              <span data-i18n="hero.greeting">Hi!</span> 👋{" "}
-              <span data-i18n="hero.iam">I'M</span>{" "}
-              <span class="text-[var(--color-hypr-neon-pink)]">MIDAS</span>
-            </h1>
-            <p
-              data-i18n="hero.subtitle"
-              class="font-vt323 text-xl md:text-2xl text-[var(--color-hypr-text)]"
-            >
-              Software Engineering student, curious learner & developer in the making.
-            </p>
-
-            <div class="p-3 rounded-md border border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)] font-space-mono text-sm">
-              <p>
-                <span class="text-[var(--color-hypr-neon-pink)] mr-2">$</span>echo
-                <span class="text-[var(--color-hypr-neon-green)]">"make it possible, then improve it."</span>
-              </p>
-              <p class="mt-1">
-                &gt; make it possible, then improve it.<span class="animate-cursor-blink inline-block w-2 h-4 bg-[var(--color-hypr-text)] ml-1 align-middle"></span>
-              </p>
-            </div>
-          </div>
-        </section>
 
         <About />
         <Languages />
