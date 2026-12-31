@@ -4,85 +4,59 @@ import { getCollection } from "astro:content";
 const posts = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const tilts = ["-rotate-2", "rotate-2", "-rotate-1"];
 ---
 
-<section id="blog" class="py-12 px-4 max-w-4xl mx-auto">
-  <h2
-    data-i18n="blog.title"
-    class="text-4xl font-silkscreen mb-12 text-center decoration-wavy decoration-retro-blue underline underline-offset-8"
-  >
-    Blog
-  </h2>
-
+<section id="blog">
   <div class="glass-window overflow-hidden">
     <div
-      class="flex items-center justify-between px-4 py-2 border-b border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)]"
+      class="flex items-center justify-between px-4 py-2 border-b-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)]"
     >
       <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#c86d51]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#b5833e]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#5a7d5c]"></span>
       </div>
-      <span class="font-vt323 text-base text-[var(--color-hypr-text)] opacity-80">
+      <span data-i18n="blog.title" class="font-vt323 text-lg opacity-80">
         journal.md
       </span>
-      <span class="w-8"></span>
+      <a
+        href="/blog"
+        data-i18n="blog.view_all"
+        class="font-vt323 text-base text-[var(--color-hypr-neon-pink)] hover:underline"
+      >
+        View all posts →
+      </a>
     </div>
 
-    <div class="p-6 space-y-4">
+    <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
       {
-        posts.map((post) => (
+        posts.map((post, idx) => (
           <a
             href={`/blog/${post.id}`}
-            class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-xl border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] hover:border-[var(--color-hypr-neon-pink)] transition-colors group"
+            class={`group block bg-[#fdfbf7] dark:bg-[#2f261e] p-2.5 pb-4 rounded-[2px] border border-[var(--color-hypr-border)] shadow-md hover:rotate-0 hover:scale-105 transition-all duration-200 ${tilts[idx % tilts.length]}`}
           >
-            <div class="flex items-center gap-4">
-              {post.data.cover && (
-                <img
-                  src={post.data.cover}
-                  alt={post.data.title}
-                  class="w-16 h-16 rounded-md object-cover border border-[var(--color-hypr-border)] shrink-0"
-                  loading="lazy"
-                />
-              )}
-              <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                  <span class="font-vt323 text-base text-[var(--color-hypr-neon-green)]">
-                    {post.data.date.toISOString().slice(0, 10)}
-                  </span>
-                  {post.data.tags.includes("erasmus") && (
-                    <span class="font-vt323 text-sm px-2 py-0.2 rounded border border-[var(--color-hypr-neon-pink)] text-[var(--color-hypr-neon-pink)]">
-                      erasmus
-                    </span>
-                  )}
-                </div>
-                <h3 class="font-silkscreen text-xl text-[var(--color-hypr-neon-blue)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors">
-                  {post.data.title}
-                </h3>
-                <p class="font-space-mono text-sm text-[var(--color-hypr-text)]">
-                  {post.data.description}
-                </p>
-              </div>
+            {post.data.cover && (
+              <img
+                src={post.data.cover}
+                alt={post.data.title}
+                class="w-full h-36 object-cover rounded-[1px]"
+                loading="lazy"
+              />
+            )}
+            <div class="pt-2.5 text-center space-y-0.5">
+              <p class="font-hand text-lg font-bold text-[#3b2b20] dark:text-[#ede3d5] leading-tight">
+                {post.data.title}
+              </p>
+              <p class="font-vt323 text-sm text-[#6b5644] dark:text-[#cbbba8]">
+                {post.data.date.toISOString().slice(0, 7)}
+                {post.data.tags.includes("erasmus") ? " · erasmus" : ""}
+              </p>
             </div>
-            <span
-              data-i18n="blog.read_more"
-              class="font-vt323 text-lg text-[var(--color-hypr-text)] group-hover:text-[var(--color-hypr-neon-pink)] shrink-0"
-            >
-              Read post →
-            </span>
           </a>
         ))
       }
-
-      <div class="pt-2 text-right">
-        <a
-          href="/blog"
-          data-i18n="blog.view_all"
-          class="font-vt323 text-xl text-[var(--color-hypr-neon-blue)] hover:text-[var(--color-hypr-neon-pink)] hover:underline decoration-wavy underline-offset-4 transition-colors"
-        >
-          View all posts →
-        </a>
-      </div>
     </div>
   </div>
 </section>

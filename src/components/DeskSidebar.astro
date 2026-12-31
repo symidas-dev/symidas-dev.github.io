@@ -1,0 +1,143 @@
+---
+import * as fs from "node:fs";
+import LangToggle from "./LangToggle.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const asciiArt = fs.readFileSync("src/midas_ascii.txt", "utf-8");
+---
+
+<aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-6 self-start">
+  <!-- 1. Profile ID Window -->
+  <div class="glass-window overflow-hidden">
+    <div
+      class="flex items-center justify-between px-3 py-1.5 border-b-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)]"
+    >
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#c86d51]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#b5833e]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#5a7d5c]"></span>
+      </div>
+      <span class="font-vt323 text-base opacity-80">midas.id</span>
+      <div class="flex items-center gap-1.5">
+        <LangToggle />
+        <ThemeToggle />
+      </div>
+    </div>
+
+    <div class="p-5 flex flex-col items-center text-center gap-3">
+      <div class="p-3 rounded-lg border border-dashed border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)] w-full flex justify-center overflow-hidden">
+        <pre class="font-space-mono text-[4px] leading-[4px] text-[var(--color-hypr-neon-pink)] whitespace-pre select-none">
+{asciiArt}
+        </pre>
+      </div>
+
+      <div>
+        <h2 class="font-silkscreen text-2xl text-[var(--color-hypr-text)]">
+          MIDAS
+        </h2>
+        <p class="font-hand text-xl text-[var(--color-hypr-neon-blue)]">
+          Javier Liaño · Software Eng.
+        </p>
+      </div>
+
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)] font-vt323 text-base">
+        <span class="w-2 h-2 rounded-full bg-[#5a7d5c] animate-pulse"></span>
+        <span data-i18n="status.value">Open to opportunities</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- 2. Directory Menu -->
+  <nav class="glass-window overflow-hidden" aria-label="Desk navigation">
+    <div
+      class="flex items-center justify-between px-3 py-1.5 border-b-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)]"
+    >
+      <span class="font-vt323 text-base opacity-80">menu.dir</span>
+      <span class="font-vt323 text-sm opacity-60">~</span>
+    </div>
+    <ul class="p-3 space-y-2 font-vt323 text-xl">
+      <li>
+        <a
+          href="#welcome"
+          class="flex items-center justify-between px-3 py-1.5 rounded border border-transparent hover:border-[var(--color-hypr-border)] hover:bg-[var(--color-hypr-bg)] transition-all"
+        >
+          <span data-i18n="nav.home">Home</span>
+          <span class="text-[var(--color-hypr-neon-pink)]">→</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#about"
+          class="flex items-center justify-between px-3 py-1.5 rounded border border-transparent hover:border-[var(--color-hypr-border)] hover:bg-[var(--color-hypr-bg)] transition-all"
+        >
+          <span data-i18n="nav.about">About</span>
+          <span class="text-[var(--color-hypr-neon-blue)]">→</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#languages"
+          class="flex items-center justify-between px-3 py-1.5 rounded border border-transparent hover:border-[var(--color-hypr-border)] hover:bg-[var(--color-hypr-bg)] transition-all"
+        >
+          <span data-i18n="nav.languages">Languages</span>
+          <span class="text-[var(--color-hypr-neon-green)]">→</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/blog"
+          class="flex items-center justify-between px-3 py-1.5 rounded border border-transparent hover:border-[var(--color-hypr-border)] hover:bg-[var(--color-hypr-bg)] transition-all"
+        >
+          <span data-i18n="nav.blog">Blog</span>
+          <span class="text-[var(--color-hypr-neon-pink)]">↗</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="#tools"
+          class="flex items-center justify-between px-3 py-1.5 rounded border border-transparent hover:border-[var(--color-hypr-border)] hover:bg-[var(--color-hypr-bg)] transition-all"
+        >
+          <span data-i18n="nav.tools">Stack</span>
+          <span class="text-[var(--color-hypr-neon-blue)]">→</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- 3. Now / Status Log -->
+  <div class="glass-window overflow-hidden">
+    <div
+      class="flex items-center justify-between px-3 py-1.5 border-b-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-bg)]"
+    >
+      <span class="font-vt323 text-base opacity-80">now.log</span>
+      <span class="font-vt323 text-sm opacity-60">2026</span>
+    </div>
+    <div class="p-4 font-space-mono text-xs space-y-2">
+      <p>
+        <span data-i18n="status.location_label" class="text-[var(--color-hypr-neon-blue)] font-bold">Location:</span>{" "}
+        <span data-i18n="status.location_value">Spain</span>
+      </p>
+      <p>
+        <span data-i18n="status.currently_label" class="text-[var(--color-hypr-neon-pink)] font-bold">Currently:</span>{" "}
+        <span data-i18n="status.currently_value">Studying &amp; learning ☕</span>
+      </p>
+      <p>
+        <span class="text-[var(--color-hypr-neon-green)] font-bold">Chapter:</span>{" "}
+        <span>Erasmus 2026 ✈️</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- 4. 88x31 Pixel Stamp Hoard -->
+  <div class="flex flex-wrap gap-2 justify-center lg:justify-start">
+    <span class="px-2 py-0.5 text-xs font-vt323 tracking-wider border-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] text-[var(--color-hypr-neon-pink)]">
+      MADE WITH ASTRO
+    </span>
+    <span class="px-2 py-0.5 text-xs font-vt323 tracking-wider border-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] text-[var(--color-hypr-neon-blue)]">
+      COZY WEB
+    </span>
+    <span class="px-2 py-0.5 text-xs font-vt323 tracking-wider border-2 border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] text-[var(--color-hypr-neon-green)]">
+      POWERED BY ☕
+    </span>
+  </div>
+</aside>
