@@ -1,36 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap');
 @import "tailwindcss";
 
-/* Define Base Variables (Light Mode - Catppuccin Latte) */
+/* Define Base Variables (Light Mode - Warm Cream Paper & Cafe) */
 :root {
-  --color-hypr-bg: #eff1f5;
-  --color-hypr-glass: rgba(239, 241, 245, 0.7);
-  --color-hypr-border: rgba(0, 0, 0, 0.1);
-  --color-hypr-text: #4c4f69;
-  --color-hypr-neon-pink: #ea76cb;
-  --color-hypr-neon-blue: #1e66f5;
-  --color-hypr-neon-green: #40a02b;
+  --color-hypr-bg: #f7f2e8;
+  --color-hypr-glass: #fffdf8;
+  --color-hypr-border: #3b2f26;
+  --color-hypr-text: #2f261f;
+  --color-hypr-neon-pink: #c86d51;
+  --color-hypr-neon-blue: #5a7d5c;
+  --color-hypr-neon-green: #b5833e;
 
-  --shadow-neon-pink: 0 0 10px rgba(234, 118, 203, 0.4);
-  --shadow-neon-blue: 0 0 10px rgba(30, 102, 245, 0.4);
+  --shadow-offset: 4px 4px 0px #d8cbb8;
+  --shadow-offset-hover: 6px 6px 0px #c86d51;
+  --shadow-neon-pink: 0 0 8px rgba(200, 109, 81, 0.25);
+  --shadow-neon-blue: 0 0 8px rgba(90, 125, 92, 0.25);
   
-  --bg-pattern-color: rgba(0, 0, 0, 0.05); /* Darker grid for light mode */
+  --bg-pattern-color: rgba(59, 47, 38, 0.12);
 }
 
-/* Override for Dark Mode (Catppuccin Mocha) */
+/* Override for Dark Mode (Midnight Cozy Cabin) */
 :root.dark {
-  --color-hypr-bg: #1e1e2e;
-  --color-hypr-glass: rgba(30, 30, 46, 0.7);
-  --color-hypr-border: rgba(255, 255, 255, 0.1);
-  --color-hypr-text: #cdd6f4;
-  --color-hypr-neon-pink: #f5c2e7;
-  --color-hypr-neon-blue: #89b4fa;
-  --color-hypr-neon-green: #a6e3a1;
+  --color-hypr-bg: #1b1815;
+  --color-hypr-glass: #26211d;
+  --color-hypr-border: #5a4b3f;
+  --color-hypr-text: #efe6d8;
+  --color-hypr-neon-pink: #e08e73;
+  --color-hypr-neon-blue: #8fb386;
+  --color-hypr-neon-green: #e0b068;
 
-  --shadow-neon-pink: 0 0 10px rgba(245, 194, 231, 0.5);
-  --shadow-neon-blue: 0 0 10px rgba(137, 180, 250, 0.5);
+  --shadow-offset: 4px 4px 0px #0d0a08;
+  --shadow-offset-hover: 6px 6px 0px #e08e73;
+  --shadow-neon-pink: 0 0 8px rgba(224, 142, 115, 0.3);
+  --shadow-neon-blue: 0 0 8px rgba(143, 179, 134, 0.3);
 
-  --bg-pattern-color: rgba(255, 255, 255, 0.03); /* Lighter grid for dark mode */
+  --bg-pattern-color: rgba(239, 230, 216, 0.08);
 }
 
 /* Earthy / Nature Theme for Blog */
@@ -74,21 +78,21 @@ body.blog-theme {
 
 @layer utilities {
   .glass-window {
-    @apply bg-[var(--color-hypr-glass)] backdrop-blur-md border border-[var(--color-hypr-border)] shadow-lg rounded-xl transition-all duration-300;
+    @apply bg-[var(--color-hypr-glass)] border-2 border-[var(--color-hypr-border)] rounded-lg transition-all duration-200;
+    box-shadow: var(--shadow-offset);
   }
   
   .glass-window:hover {
-    @apply border-[var(--color-hypr-neon-blue)] shadow-[var(--shadow-neon-blue)] -translate-y-1;
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-offset-hover);
   }
 }
 
 body {
   font-family: var(--font-space-mono);
   background-color: var(--color-hypr-bg);
-  background-image: 
-    linear-gradient(var(--bg-pattern-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg-pattern-color) 1px, transparent 1px);
-  background-size: 30px 30px;
+  background-image: radial-gradient(var(--bg-pattern-color) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
   color: var(--color-hypr-text);
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;

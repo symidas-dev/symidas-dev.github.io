@@ -9,6 +9,9 @@ const asciiArt = fs.readFileSync("src/midas_ascii.txt", "utf-8");
 >
   <!-- 1. Header Block (Title + Subtitle) -->
   <div class="col-span-1 flex flex-col justify-center z-10 self-end md:mb-4">
+    <p class="font-hand text-2xl md:text-3xl text-[var(--color-hypr-neon-blue)] -rotate-2 mb-1">
+      welcome to my digital desk ✦
+    </p>
     <h1 class="font-silkscreen leading-tight text-[var(--color-hypr-text)]">
       <span class="block text-xl md:text-4xl mb-2">
         <span data-i18n="hero.greeting">Hi!</span>
@@ -18,7 +21,7 @@ const asciiArt = fs.readFileSync("src/midas_ascii.txt", "utf-8");
       <span class="block text-3xl md:text-7xl mt-1 tracking-wide">
         <span data-i18n="hero.iam">I'M</span>
         <span
-          class="text-[var(--color-hypr-neon-pink)] drop-shadow-[0_0_10px_rgba(245,194,231,0.6)]"
+          class="text-[var(--color-hypr-neon-pink)]"
           >MIDAS</span
         >
       </span>
@@ -50,7 +53,7 @@ const asciiArt = fs.readFileSync("src/midas_ascii.txt", "utf-8");
 
   <!-- 3. Console Block -->
   <div
-    class="col-span-2 md:col-span-1 p-4 bg-[var(--color-hypr-glass)] backdrop-blur-md border border-[var(--color-hypr-border)] rounded-lg shadow-lg w-full md:w-fit transition-all hover:border-[var(--color-hypr-neon-green)] hover:shadow-[0_0_15px_rgba(166,227,161,0.3)] mt-0 md:mt-4 self-start"
+    class="col-span-2 md:col-span-1 glass-window p-4 w-full md:w-fit mt-0 md:mt-4 self-start"
   >
     <div class="flex gap-2 mb-3">
       <div
