@@ -92,7 +92,7 @@ const layoutClasses = [
               <img
                 src={photo.src}
                 alt={photo.caption}
-                class={`w-full object-cover rounded-[1px] ${isHero ? "h-64 md:h-72" : "h-48 md:h-44"}`}
+                class={`w-full h-auto ${isHero ? "max-h-96" : "max-h-80"} object-cover rounded-[1px]`}
                 loading="lazy"
               />
               <figcaption
