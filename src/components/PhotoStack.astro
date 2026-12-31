@@ -111,8 +111,16 @@ const layoutClasses = [
 <!-- Fullscreen Lightbox -->
 <div
   id="scrapbook-lightbox"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 cursor-pointer"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4"
 >
+  <button
+    type="button"
+    id="lb-prev"
+    aria-label="Previous photo"
+    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 px-3 py-2 rounded-lg bg-[#2f261e]/90 text-[#ede3d5] border border-[#5a4838] font-vt323 text-2xl hover:border-[#d68060] cursor-pointer z-10"
+  >
+    ←
+  </button>
   <div class="relative max-w-3xl w-full bg-[#fdfbf7] dark:bg-[#2f261e] p-4 pb-8 rounded-sm shadow-2xl">
     <img
       id="lightbox-img"
@@ -125,6 +133,14 @@ const layoutClasses = [
       class="pt-3 text-center font-hand text-2xl text-[#4a3728] dark:text-[#dfd3c3]"
     ></p>
   </div>
+  <button
+    type="button"
+    id="lb-next"
+    aria-label="Next photo"
+    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 px-3 py-2 rounded-lg bg-[#2f261e]/90 text-[#ede3d5] border border-[#5a4838] font-vt323 text-2xl hover:border-[#d68060] cursor-pointer z-10"
+  >
+    →
+  </button>
 </div>
 
 <script is:inline>
@@ -132,15 +148,24 @@ const layoutClasses = [
     const lightbox = document.getElementById("scrapbook-lightbox");
     const lbImg = document.getElementById("lightbox-img");
     const lbCaption = document.getElementById("lightbox-caption");
-    if (!lightbox || !lbImg || !lbCaption) return;
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+    const cards = Array.from(document.querySelectorAll("[data-scrapbook-photo]"));
+    if (!lightbox || !lbImg || !lbCaption || !cards.length) return;
 
-    document.querySelectorAll("[data-scrapbook-photo]").forEach((card) => {
-      card.addEventListener("click", () => {
-        lbImg.setAttribute("src", card.getAttribute("data-src") || "");
-        lbCaption.textContent = card.getAttribute("data-caption") || "";
-        lightbox.classList.remove("hidden");
-        lightbox.classList.add("flex");
-      });
+    let currentIdx = 0;
+
+    function showPhoto(idx) {
+      currentIdx = (idx + cards.length) % cards.length;
+      const card = cards[currentIdx];
+      lbImg.setAttribute("src", card.getAttribute("data-src") || "");
+      lbCaption.textContent = card.getAttribute("data-caption") || "";
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => showPhoto(idx));
     });
 
     function closeLightbox() {
@@ -148,9 +173,17 @@ const layoutClasses = [
       lightbox.classList.remove("flex");
     }
 
-    lightbox.addEventListener("click", closeLightbox);
+    lbPrev?.addEventListener("click", (e) => { e.stopPropagation(); showPhoto(currentIdx - 1); });
+    lbNext?.addEventListener("click", (e) => { e.stopPropagation(); showPhoto(currentIdx + 1); });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
     document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("hidden")) return;
       if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showPhoto(currentIdx - 1);
+      else if (e.key === "ArrowRight") showPhoto(currentIdx + 1);
     });
   })();
 </script>

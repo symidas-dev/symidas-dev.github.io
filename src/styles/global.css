@@ -146,3 +146,36 @@ body {
     scrollbar-color: var(--color-hypr-border) transparent;
   }
 }
+
+/* Cozy text selection */
+::selection {
+  background-color: rgba(245, 194, 231, 0.35);
+  color: var(--color-hypr-text);
+}
+
+body.blog-theme ::selection {
+  background-color: rgba(168, 93, 59, 0.25);
+  color: var(--color-hypr-text);
+}
+
+/* Neocities subtle marquee */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

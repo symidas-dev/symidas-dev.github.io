@@ -36,16 +36,33 @@ const posts = (await getCollection("blog"))
             href={`/blog/${post.id}`}
             class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-xl border border-[var(--color-hypr-border)] bg-[var(--color-hypr-glass)] hover:border-[var(--color-hypr-neon-pink)] transition-colors group"
           >
-            <div class="space-y-1">
-              <span class="font-vt323 text-base text-[var(--color-hypr-neon-green)]">
-                {post.data.date.toISOString().slice(0, 10)}
-              </span>
-              <h3 class="font-silkscreen text-xl text-[var(--color-hypr-neon-blue)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors">
-                {post.data.title}
-              </h3>
-              <p class="font-space-mono text-sm text-[var(--color-hypr-text)]">
-                {post.data.description}
-              </p>
+            <div class="flex items-center gap-4">
+              {post.data.cover && (
+                <img
+                  src={post.data.cover}
+                  alt={post.data.title}
+                  class="w-16 h-16 rounded-md object-cover border border-[var(--color-hypr-border)] shrink-0"
+                  loading="lazy"
+                />
+              )}
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-vt323 text-base text-[var(--color-hypr-neon-green)]">
+                    {post.data.date.toISOString().slice(0, 10)}
+                  </span>
+                  {post.data.tags.includes("erasmus") && (
+                    <span class="font-vt323 text-sm px-2 py-0.2 rounded border border-[var(--color-hypr-neon-pink)] text-[var(--color-hypr-neon-pink)]">
+                      erasmus
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-silkscreen text-xl text-[var(--color-hypr-neon-blue)] group-hover:text-[var(--color-hypr-neon-pink)] transition-colors">
+                  {post.data.title}
+                </h3>
+                <p class="font-space-mono text-sm text-[var(--color-hypr-text)]">
+                  {post.data.description}
+                </p>
+              </div>
             </div>
             <span
               data-i18n="blog.read_more"

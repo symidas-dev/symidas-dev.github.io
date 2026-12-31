@@ -6,6 +6,7 @@ import About from "../components/About.astro";
 import Languages from "../components/Languages.astro";
 import BlogPreview from "../components/BlogPreview.astro";
 import Tools from "../components/Tools.astro";
+import PixelDivider from "../components/PixelDivider.astro";
 import Footer from "../components/Footer.astro";
 import { SITE } from "../consts";
 ---
@@ -14,9 +15,13 @@ import { SITE } from "../consts";
   <Header />
   <main class="flex-grow">
     <Hero />
+    <PixelDivider />
     <About />
+    <PixelDivider />
     <Languages />
+    <PixelDivider />
     <BlogPreview />
+    <PixelDivider />
     <Tools />
   </main>
   <Footer />
